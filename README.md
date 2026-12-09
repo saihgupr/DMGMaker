@@ -42,14 +42,16 @@ The resulting DMG will be placed in the same directory as your input `.app` bund
 
 1. **Download `DMGMaker.dmg`** from [Releases](https://github.com/saihgupr/DMGMaker/releases)
 2. Open the DMG and drag **`DMG Maker.app`** to your **Applications** folder
-3. **Fix the security warning** - on macOS Sequoia/Tahoe, double-clicking the app shows *"Apple could not verify..."* with no "Open Anyway" button. Use one of these fixes:
+3. **Fix the security warning** - double-clicking the app shows *"Apple could not verify..."* and the dialog only offers "Move to Trash".
+   - **macOS Sequoia**: after that first blocked launch, open **System Settings > Privacy & Security** and click **Open Anyway** for DMG Maker, then open the app normally.
+   - **macOS Tahoe and later**: there is no Open Anyway override anymore, so use one of these fixes instead:
    - **Easy**: Double-click **`Fix Security.command`** (included in the DMG) -> Terminal opens, runs the fix, confirms with a dialog. *(macOS may ask permission to run it - click Allow.)*
    - **Terminal**: `xattr -cr /Applications/DMG\ Maker.app`
 4. Open **`DMG Maker.app`** normally.
 
 ## Security & Gatekeeper (macOS)
 
-DMG Maker is not signed with a paid Apple Developer certificate. On macOS Sequoia and Tahoe, this means the app shows **only "Move to Trash"** when first launched - the "Open Anyway" button no longer appears in the dialog.
+DMG Maker is not signed with a paid Apple Developer certificate. On macOS Sequoia and Tahoe, the first launch dialog shows **only "Move to Trash"**. On Sequoia you can then click **Open Anyway** in System Settings > Privacy & Security. On Tahoe that override is gone, so use one of the fixes below instead.
 
 **The fix is a one-liner:**
 ```bash
