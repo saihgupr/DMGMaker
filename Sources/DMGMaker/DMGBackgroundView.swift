@@ -3,15 +3,14 @@ import SwiftUI
 struct DMGBackgroundView: View {
     let appName: String
     let appsIconPath: String?
-    let customBackgroundURL: URL?
+    let customBackground: NSImage?
     let windowSize: CGSize = CGSize(width: 600, height: 600)
     
     var body: some View {
         ZStack {
             // 1. Background
-            if let customBackgroundURL = customBackgroundURL,
-               let nsImage = NSImage(contentsOf: customBackgroundURL) {
-                Image(nsImage: nsImage)
+            if let customBackground {
+                Image(nsImage: customBackground)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
                     .frame(width: windowSize.width, height: windowSize.height)
@@ -23,7 +22,7 @@ struct DMGBackgroundView: View {
             }
             
             // 2. Decorative elements (subtle glass circles) - only show for default background
-            if customBackgroundURL == nil {
+            if customBackground == nil {
                 Circle()
                     .fill(Color.white.opacity(0.15))
                     .frame(width: 300, height: 300)
@@ -138,5 +137,5 @@ struct ArrowView: View {
 }
 
 #Preview {
-    DMGBackgroundView(appName: "ExampleApp", appsIconPath: nil, customBackgroundURL: nil)
+    DMGBackgroundView(appName: "ExampleApp", appsIconPath: nil, customBackground: nil)
 }

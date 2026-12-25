@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Blur slider for custom backgrounds (default 0%).
+- Live preview of the custom background inside the main window.
+- `--background` and `--blur` command line flags.
+
 ## [1.0.2] - 2026-03-19
 
 ### Added
