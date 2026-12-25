@@ -7,8 +7,8 @@ class DMGEngine: ObservableObject {
     @Published var isProcessing = false
     @Published var statusMessage = ""
     
-    private func generateBackground(appName: String, size: NSSize, customBackgroundURL: URL?) -> NSImage {
-        let view = DMGBackgroundView(appName: appName, appsIconPath: nil, customBackgroundURL: customBackgroundURL)
+    private func generateBackground(appName: String, size: NSSize, customBackground: NSImage?) -> NSImage {
+        let view = DMGBackgroundView(appName: appName, appsIconPath: nil, customBackground: customBackground)
             .frame(width: size.width, height: size.height)
         
         let renderer = ImageRenderer(content: view)
@@ -22,7 +22,7 @@ class DMGEngine: ObservableObject {
         return NSImage(size: size)
     }
     
-    func createDMG(appURL: URL, backgroundURL: URL?, outputName: String) {
+    func createDMG(appURL: URL, backgroundURL: URL?, outputName: String, blur: Double = 0) {
         isProcessing = true
         statusMessage = "Preparing staging area..."
         
@@ -78,7 +78,7 @@ class DMGEngine: ObservableObject {
             // 3. Generate Background with Arrow (Outside staging to avoid duplication)
             let bgPath = assetsDir.appendingPathComponent("background.png")
             // Increased height to 600 for even more text room
-            let bgImage = generateBackground(appName: outputName, size: NSSize(width: 600, height: 600), customBackgroundURL: backgroundURL)
+            let bgImage = generateBackground(appName: outputName, size: NSSize(width: 600, height: 600), customBackground: backgroundURL.flatMap { BackgroundRenderer(url: $0)?.image(blur: blur) })
             if let tiffData = bgImage.tiffRepresentation, 
                let bitmap = NSBitmapImageRep(data: tiffData),
                let pngData = bitmap.representation(using: .png, properties: [:]) {

@@ -12,6 +12,7 @@ A premium macOS DMG creation tool with live-rendered SwiftUI backgrounds, glassm
 
 - **Live Mesh Gradients**: Professional backgrounds rendered on-the-fly using SwiftUI.
 - **Glassmorphic UI**: Instruction area with native macOS "frosted glass" effects.
+- **Background Blur with Live Preview**: Blur a custom background from 0% (default) to 100% and see it in the window.
 - **Retina Ready**: All assets and backgrounds are rendered at 2x scale for sharp displays.
 - **"No-Halo" Applications Link**: Uses specialized naming tricks to prevent ugly dashed boxes in Finder.
 - **CLI Support**: Headless creation for build pipelines.
@@ -31,6 +32,12 @@ Generate consistent, high-quality DMGs directly from your terminal or build scri
 
 ```bash
 swift run "DMG Maker" --app "/path/to/Your.app" --name "Volume Name"
+```
+
+To use a custom background, optionally blurred by a percentage (0-100, default 0):
+
+```bash
+swift run "DMG Maker" --app "/path/to/Your.app" --name "Volume Name" --background "/path/to/image.png" --blur 40
 ```
 
 The resulting DMG will be placed in the same directory as your input `.app` bundle.
